@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Undangan Pernikahan</title>
+    <script>
+      // Saat dimuat ulang, mulai dari sampul tanpa menghapus nama tamu.
+      if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+        history.scrollRestoration = "manual";
+        if (location.hash)
+          history.replaceState(history.state, "", location.href.split("#")[0]);
+        window.addEventListener(
+          "pageshow",
+          () =>
+            requestAnimationFrame(() => {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+              history.scrollRestoration = "auto";
+            }),
+          { once: true },
+        );
+      }
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/undangan.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <path
+          id="sulur"
+          d="M50 42Q34 37 34 16Q48 22 50 42M48 41Q29 42 21 29Q34 27 48 41M40 40C22 46 19 34 11 36Q6 38 11 40M33 27Q24 26 26 20Q31 19 33 27M23 33Q9 27 2 33"
+        />
+        <symbol id="bunga" viewBox="0 0 100 50">
+          <g fill="none" stroke="currentColor" stroke-width="1.45">
+            <use href="#sulur" />
+            <use href="#sulur" transform="translate(100) scale(-1 1)" />
+            <path d="M50 42Q36 23 50 6Q64 23 50 42Z" />
+          </g>
+          <path
+            fill="currentColor"
+            d="M50 16Q45 21 50 34Q55 21 50 16M50 43l3 3-3 3-3-3Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header id="awal">
+      <div class="scene"></div>
+      <div id="kelopak" aria-hidden="true"></div>
+      <div class="pentas" aria-hidden="true">
+        <div class="tokoh putra"></div>
+        <div class="tokoh putri"></div>
+        <div class="tirai kiri"></div>
+        <div class="tirai kanan"></div>
+        <div class="kayon"></div>
+      </div>
+      <div class="cover">
+        <svg class="flower" aria-hidden="true"><use href="#bunga" /></svg>
+        <div class="label">Undangan Pernikahan</div>
+        <h1 data-pair></h1>
+        <div class="date" data-date></div>
+        <p id="tamu" hidden></p>
+        <a class="button" href="#mempelai">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <path d="m3 6 9 7 9-7" /></svg
+          >Buka Undangan</a
+        >
+      </div>
+    </header>
+    <main>
+      <section id="mempelai" tabindex="-1">
+        <div class="show">
+          <svg class="flower" aria-hidden="true"><use href="#bunga" /></svg>
+          <p>Semoga keselamatan, rahmat, dan berkah Allah menyertai Anda.</p>
+          <blockquote>
+            <span lang="ar" dir="rtl"
+              >وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً</span
+            >
+            <p>“… dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+            <cite>Petikan Surah Ar-Rum ayat 21</cite>
+          </blockquote>
+          <h2>Kedua Mempelai</h2>
+          <p>
+            Dengan penuh rasa syukur, kami mengundang Bapak, Ibu, dan Saudara
+            untuk menghadiri pernikahan kami.
+          </p>
+          <div class="pasangan">
+            <figure>
+              <img src="aset/foto/wanita.png" alt="Potret mempelai wanita" />
+              <figcaption id="wanita"></figcaption>
+            </figure>
+            <i aria-hidden="true">&amp;</i>
+            <figure>
+              <img src="aset/foto/pria.png" alt="Potret mempelai pria" />
+              <figcaption id="pria"></figcaption>
+            </figure>
+          </div>
+          <a class="next" href="#acara">Lihat acara ↓</a>
+        </div>
+      </section>
+      <section id="acara">
+        <div class="show">
+          <svg class="flower" aria-hidden="true"><use href="#bunga" /></svg>
+          <h2>Hari Bahagia</h2>
+          <div class="date" data-date></div>
+          <div
+            id="hitung"
+            role="timer"
+            aria-label="Waktu menuju akad nikah"
+          ></div>
+          <div class="times">
+            <div>
+              <h3>Akad Nikah</h3>
+              <span id="akad"></span>
+            </div>
+            <div>
+              <h3>Resepsi</h3>
+              <span id="resepsi"></span>
+            </div>
+          </div>
+          <h3 id="tempat"></h3>
+          <p id="alamat"></p>
+          <a id="maps" class="button" target="_blank" rel="noopener"
+            >Lihat lokasi di peta ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="show doa">
+        <h2>Doa &amp; Harapan</h2>
+        <p>
+          <em
+            >Kami ingin membangun rumah tangga dengan saling belajar, mengasihi,
+            dan menjaga.</em
+          >
+        </p>
+        <p>
+          Bagi kami, itu berarti mau mendengarkan saat berbeda pendapat, berbagi
+          pekerjaan di rumah, dan saling menemani saat hari terasa berat.
+        </p>
+        <p>
+          Semoga Allah senantiasa memberkahi keluarga kami dan menjaga kerukunan
+          kami dalam suka maupun duka.
+        </p>
+        <p>
+          Semoga keselamatan, rahmat, dan berkah Allah selalu menyertai kita
+          semua.
+        </p>
+      </div>
+      <div class="show">
+        <p>Terima kasih atas kehadiran dan doa restu Anda.</p>
+        <h2 data-pair></h2>
+        <a href="#awal">Kembali ke awal ↑</a>
+      </div>
+    </footer>
+    <audio id="musik" loop preload="auto">
+      <source src="aset/musik/puspita-nala-opening.mp3" type="audio/mpeg" />
+      <source src="aset/musik/laras.wav" type="audio/wav" />
+    </audio>
+    <button
+      id="suara"
+      class="button"
+      type="button"
+      aria-label="Putar musik"
+      title="Putar musik"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path id="ikon" d="M7 4v16l13-8Z" />
+      </svg>
+    </button>
+    <span role="status" id="pesan"></span>
+  </body>
+</html>
