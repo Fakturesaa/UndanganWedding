@@ -22,9 +22,35 @@
       }
     </script>
     <link rel="stylesheet" href="css/style.css" />
+    <noscript><style>#loading-screen{display:none}</style></noscript>
     <script defer src="js/undangan.js"></script>
   </head>
   <body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" aria-hidden="true">
+      <div class="loading-inner">
+        <svg class="loading-flower" viewBox="0 0 100 50" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.45">
+            <path d="M50 42Q34 37 34 16Q48 22 50 42M48 41Q29 42 21 29Q34 27 48 41M40 40C22 46 19 34 11 36Q6 38 11 40M33 27Q24 26 26 20Q31 19 33 27M23 33Q9 27 2 33"/>
+            <path d="M50 42Q34 37 34 16Q48 22 50 42M48 41Q29 42 21 29Q34 27 48 41M40 40C22 46 19 34 11 36Q6 38 11 40M33 27Q24 26 26 20Q31 19 33 27M23 33Q9 27 2 33" transform="translate(100) scale(-1 1)"/>
+            <path d="M50 42Q36 23 50 6Q64 23 50 42Z"/>
+          </g>
+          <path fill="currentColor" d="M50 16Q45 21 50 34Q55 21 50 16M50 43l3 3-3 3-3-3Z"/>
+        </svg>
+        <div class="loading-text">Memuat Undangan</div>
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Tombol Kembali ke Atas -->
+    <button id="back-to-top" class="button" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <path
@@ -44,6 +70,7 @@
         </symbol>
       </defs>
     </svg>
+
     <header id="awal">
       <div class="scene"></div>
       <div id="kelopak" aria-hidden="true"></div>
@@ -76,16 +103,16 @@
         >
       </div>
     </header>
+
     <main>
+      <!-- Section: Mempelai -->
       <section id="mempelai" tabindex="-1">
         <div class="show">
           <svg class="flower" aria-hidden="true"><use href="#bunga" /></svg>
           <p>Semoga keselamatan, rahmat, dan berkah Allah menyertai Anda.</p>
           <blockquote>
-            <span lang="ar" dir="rtl"
-              >وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً</span
-            >
-            <p>“… dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+            <span lang="ar" dir="rtl">وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً</span>
+            <p>"… dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
             <cite>Petikan Surah Ar-Rum ayat 21</cite>
           </blockquote>
           <h2>Kedua Mempelai</h2>
@@ -97,26 +124,54 @@
             <figure>
               <img src="aset/foto/wanita.png" alt="Potret mempelai wanita" />
               <figcaption id="wanita"></figcaption>
+              <p class="orang-tua" id="putri"></p>
             </figure>
             <i aria-hidden="true">&amp;</i>
             <figure>
               <img src="aset/foto/pria.png" alt="Potret mempelai pria" />
               <figcaption id="pria"></figcaption>
+              <p class="orang-tua" id="putra"></p>
             </figure>
           </div>
+          <a class="next" href="#love-story">Kisah kami ↓</a>
+        </div>
+      </section>
+
+      <!-- Section: Love Story -->
+      <section id="love-story">
+        <div class="show">
+          <svg class="flower" aria-hidden="true"><use href="#bunga" /></svg>
+          <h2>Love Story</h2>
+          <p class="subtitle-section">Perjalanan dua hati yang dipertemukan takdir</p>
+          <div class="timeline" id="timeline-kisah">
+            <!-- Diisi oleh JS -->
+          </div>
+          <a class="next" href="#filosofi">Filosofi pernikahan ↓</a>
+        </div>
+      </section>
+
+      <!-- Section: Filosofi Jawa -->
+      <section id="filosofi">
+        <div class="show">
+          <svg class="flower" aria-hidden="true"><use href="#bunga" /></svg>
+          <h2>Falsafah Jawi</h2>
+          <p class="subtitle-section">Filosofi &amp; Doa Pernikahan</p>
+          <div class="filosofi-grid" id="filosofi-list">
+            <!-- Diisi oleh JS -->
+          </div>
+          <!-- Kutipan Jawi -->
+          <figure class="kutipan-jawa show" id="kutipan-jawa"></figure>
           <a class="next" href="#acara">Lihat acara ↓</a>
         </div>
       </section>
+
+      <!-- Section: Acara -->
       <section id="acara">
         <div class="show">
           <svg class="flower" aria-hidden="true"><use href="#bunga" /></svg>
           <h2>Hari Bahagia</h2>
           <div class="date" data-date></div>
-          <div
-            id="hitung"
-            role="timer"
-            aria-label="Waktu menuju akad nikah"
-          ></div>
+          <div id="hitung" role="timer" aria-label="Waktu menuju akad nikah"></div>
           <div class="times">
             <div>
               <h3>Akad Nikah</h3>
@@ -129,33 +184,47 @@
           </div>
           <h3 id="tempat"></h3>
           <p id="alamat"></p>
-          <a id="maps" class="button" target="_blank" rel="noopener"
-            >Lihat lokasi di peta ↗</a
-          >
+          <a id="maps" class="button" target="_blank" rel="noopener">Lihat lokasi di peta ↗</a>
+
+          <!-- Tombol Simpan ke Google Calendar -->
+          <a id="gcal-btn" class="button button-gold" target="_blank" rel="noopener" aria-label="Simpan ke Google Calendar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Simpan ke Kalender
+          </a>
+
+          <!-- Timeline Susunan Acara -->
+          <div class="susunan-acara">
+            <h3>Susunan Acara</h3>
+            <ul class="acara-list" id="susunan-list">
+              <!-- Diisi oleh JS -->
+            </ul>
+          </div>
+
+          <!-- Tombol Bagikan via WhatsApp -->
+          <a id="wa-share" class="button button-wa" target="_blank" rel="noopener" aria-label="Bagikan undangan via WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Bagikan via WhatsApp
+          </a>
         </div>
       </section>
     </main>
+
     <footer>
       <div class="show doa">
+        <svg class="flower" aria-hidden="true"><use href="#bunga" /></svg>
         <h2>Doa &amp; Harapan</h2>
+        <div class="doa-jawa" id="doa-jawa-list">
+          <!-- Diisi oleh JS -->
+        </div>
         <p>
-          <em
-            >Kami ingin membangun rumah tangga dengan saling belajar, mengasihi,
-            dan menjaga.</em
-          >
-        </p>
-        <p>
-          Bagi kami, itu berarti mau mendengarkan saat berbeda pendapat, berbagi
-          pekerjaan di rumah, dan saling menemani saat hari terasa berat.
+          <em>Kami ingin membangun rumah tangga dengan saling belajar, mengasihi,
+            dan menjaga.</em>
         </p>
         <p>
           Semoga Allah senantiasa memberkahi keluarga kami dan menjaga kerukunan
           kami dalam suka maupun duka.
         </p>
-        <p>
-          Semoga keselamatan, rahmat, dan berkah Allah selalu menyertai kita
-          semua.
-        </p>
+        <p>Semoga keselamatan, rahmat, dan berkah Allah selalu menyertai kita semua.</p>
       </div>
       <div class="show">
         <p>Terima kasih atas kehadiran dan doa restu Anda.</p>
@@ -163,6 +232,7 @@
         <a href="#awal">Kembali ke awal ↑</a>
       </div>
     </footer>
+
     <audio id="musik" loop preload="auto">
       <source src="aset/musik/puspita-nala-opening.mp3" type="audio/mpeg" />
       <source src="aset/musik/laras.wav" type="audio/wav" />

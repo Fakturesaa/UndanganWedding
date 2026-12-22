@@ -1,167 +1,402 @@
-@font-face{font-family:Vibes;src:url(../aset/font/GreatVibes.ttf)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;text-align:center;background:#fff5e2;color:#61202a;font:18px Georgia,serif}
-header,footer{position:relative;overflow:hidden;isolation:isolate}
-header{height:100vh;height:100svh;min-height:620px}
-.scene,#kelopak{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.scene{background:url(../aset/gambar/taman.png) center/100% 100%;transform-origin:50% 75%;animation:arrive 2.6s .6s ease-out backwards}
-.cover{height:52%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.65svh;padding-top:2svh}
-.cover:has(#tamu:not([hidden])){gap:1svh}
-.flower{width:clamp(64px,10svh,110px);height:5svh;color:#a0702f}
-.label,.next,footer a{font:600 clamp(10px,1.55svh,15px) Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase}
-h1,h2,i{font:normal min(13svh,9vw) / 1.1 Vibes,cursive;margin:0}
-h1{padding-top:.08em}
-.date{display:flex;align-items:center;justify-content:center;gap:16px;letter-spacing:.07em;font-size:clamp(15px,2.45svh,24px)}
-.date:before,.date:after{content:"";height:1px;background:#b58748;width:clamp(28px,4vw,65px)}
-.button{display:inline-flex;align-items:center;gap:10px;justify-content:center;color:#fff7de;background:#711e2b;border-radius:50px;text-decoration:none;min-height:46px;padding:0 26px;font:500 14px Arial,sans-serif;letter-spacing:.05em;box-shadow:0 5px 14px #69310e29;transition:.3s;margin-top:1.15svh}
-.button:hover{background:#501420;transform:translateY(-3px)}
-a{color:inherit;text-underline-offset:6px}
-a:focus-visible{outline:3px solid #b58230;outline-offset:5px}
-#tamu{margin:0;max-width:65%;font-size:16px;overflow-wrap:anywhere}
-#kelopak b{position:absolute;top:-20px;width:9px;height:14px;border-radius:80% 0;background:#ac4652aa;animation:fall linear infinite}
-#kelopak b:nth-child(3n){background:#fff5ca}
-section{display:grid;place-items:center;min-height:90svh;padding:80px 18px}
-#mempelai{background:radial-gradient(ellipse,#fffaf0,#f6dfbc);outline:none}
-h2{font-size:clamp(49px,6vw,84px);margin:24px auto}
-h3{font-weight:normal;font-size:clamp(26px,3vw,38px);margin:0 0 8px}
-p{max-width:480px;margin:0 auto 34px;line-height:1.65}
-h3+p{font-size:16px;margin-bottom:0}
-i{display:block;font-size:44px;color:#ab7e3f;margin:20px}
-.next{display:inline-block;margin-top:48px}
-#acara{background:#591722;color:#fff2d7;border-block:5px double #c9a86b}
-#acara .flower{color:#edcb8f}
-.times{display:flex;justify-content:center;gap:40px;margin:46px auto;padding:30px 0;border-block:1px solid #d3b47588;font-size:16px}
-#maps{background:#ffe9bf;color:#551320;margin-top:30px}
-footer{background:url(../aset/gambar/taman.png) center bottom/100% 100% no-repeat;padding:46px 20px 112px}
-footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 48% 76% at 50% 48%,#fff5e2fa 18%,#fff5e2ec 55%,transparent 85%);pointer-events:none}
-footer p{margin:0 auto;text-shadow:0 0 4px #fff5e2,0 0 8px #fff5e2}
-footer h2{margin:12px auto}
-.show{transition:opacity 1s,transform 1s}
-.wait{opacity:0;transform:translateY(45px)}
-.cover>*{animation:enter 1s .25s both}
-.cover h1{animation-delay:.45s}
-.cover .date{animation-delay:.65s}
-.cover .button{animation:enter 1s .8s backwards}
-@keyframes arrive{from{transform:scale(1.85)}}
-@keyframes enter{from{opacity:0;transform:translateY(20px)}}
-@keyframes fall{to{transform:translate(55px,115vh) rotate(540deg) rotateY(300deg)}}
-@media(max-aspect-ratio: 11/10),(max-height:619px){
-.scene{background-image:url(../aset/gambar/tegak.png)}
-.cover{height:74%;gap:24px}
-h1{font-size:min(17vw,11svh)}
-.flower{height:50px;width:92px}
+/* =====================================================
+   FONT
+   ===================================================== */
+@font-face { font-family: Vibes; src: url(../aset/font/GreatVibes.ttf) }
 
-.times{gap:22px;font-size:14px}
-.date{gap:10px;font-size:clamp(14px,4vw,22px)}
+/* =====================================================
+   RESET & BASE
+   ===================================================== */
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body { margin: 0; text-align: center; background: #fff5e2; color: #61202a; font: 18px Georgia, serif }
+header, footer { position: relative; overflow: hidden; isolation: isolate }
+header { height: 100vh; height: 100svh; min-height: 620px }
+.scene, #kelopak { position: absolute; inset: 0; z-index: -1; pointer-events: none }
+.scene { background: url(../aset/gambar/taman.png) center/100% 100%; transform-origin: 50% 75%; animation: arrive 2.6s .6s ease-out backwards }
+.cover { height: 52%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.65svh; padding-top: 2svh }
+.cover:has(#tamu:not([hidden])) { gap: 1svh }
+.flower { width: clamp(64px,10svh,110px); height: 5svh; color: #a0702f }
+.label, .next, footer a { font: 600 clamp(10px,1.55svh,15px) Arial, sans-serif; letter-spacing: .26em; text-transform: uppercase }
+h1, h2, i { font: normal min(13svh,9vw)/1.1 Vibes, cursive; margin: 0 }
+h1 { padding-top: .08em }
+.date { display: flex; align-items: center; justify-content: center; gap: 16px; letter-spacing: .07em; font-size: clamp(15px,2.45svh,24px) }
+.date:before, .date:after { content: ""; height: 1px; background: #b58748; width: clamp(28px,4vw,65px) }
+.button { display: inline-flex; align-items: center; gap: 10px; justify-content: center; color: #fff7de; background: #711e2b; border-radius: 50px; text-decoration: none; min-height: 46px; padding: 0 26px; font: 500 14px Arial, sans-serif; letter-spacing: .05em; box-shadow: 0 5px 14px #69310e29; transition: .3s; margin-top: 1.15svh; border: none; cursor: pointer }
+.button:hover { background: #501420; transform: translateY(-3px) }
+a { color: inherit; text-underline-offset: 6px }
+a:focus-visible, .button:focus-visible { outline: 3px solid #b58230; outline-offset: 5px }
+#tamu { margin: 0; max-width: 65%; font-size: 16px; overflow-wrap: anywhere }
+#kelopak b { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 80% 0; background: #ac4652aa; animation: fall linear infinite }
+#kelopak b:nth-child(3n) { background: #fff5ca }
+section { display: grid; place-items: center; min-height: 90svh; padding: 80px 18px }
+#mempelai { background: radial-gradient(ellipse,#fffaf0,#f6dfbc); outline: none }
+h2 { font-size: clamp(49px,6vw,84px); margin: 24px auto }
+h3 { font-weight: normal; font-size: clamp(26px,3vw,38px); margin: 0 0 8px }
+p { max-width: 480px; margin: 0 auto 34px; line-height: 1.65 }
+h3+p { font-size: 16px; margin-bottom: 0 }
+i { display: block; font-size: 44px; color: #ab7e3f; margin: 20px }
+.next { display: inline-block; margin-top: 48px }
+
+/* =====================================================
+   LOADING SCREEN
+   ===================================================== */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #fff5e2;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  transition: opacity .6s ease, visibility .6s ease;
 }
-@media(max-height:619px) and (orientation:landscape){
-.scene{background-image:url(../aset/gambar/taman.png)}
-.cover{height:51%;gap:8px}
-.flower{height:30px}
-h1{font-size:68px}
+#loading-screen.loaded { opacity: 0; visibility: hidden; pointer-events: none }
+.loading-inner { display: flex; flex-direction: column; align-items: center; gap: 20px }
+.loading-flower { width: 80px; height: 40px; color: #a0702f; animation: pulse-flower 1.8s ease-in-out infinite }
+.loading-text { font: 600 13px Arial, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #8b4a1f }
+.loading-dots { display: flex; gap: 8px }
+.loading-dots span {
+  width: 8px; height: 8px; border-radius: 50%; background: #a0702f;
+  animation: dot-bounce .9s ease-in-out infinite;
 }
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*{animation:none!important;transition:none!important}
-.scene{transform:none!important}
-}
-/* Tambahan undangan */
-blockquote{max-width:480px;margin:0 auto 44px}
-blockquote p{margin:10px auto}
-cite{font-size:16px}
-#hitung{margin:30px auto 0;line-height:1.65;font-variant-numeric:tabular-nums}
-#hitung span{display:inline-block;margin:0 5px}
-.doa{padding:0 0 4px}
-.doa p{margin:16px auto}
-#suara{position:fixed;bottom:16px;right:16px;z-index:2;width:46px;padding:0;cursor:pointer;border:1px solid #edcb8f}
-#suara:focus-visible{outline:3px solid #b58230;outline-offset:4px}
-#pesan:not(:empty){position:fixed;bottom:18px;right:68px;max-width:65vw;background:#fff5e2;padding:8px;font-size:16px}
+.loading-dots span:nth-child(2) { animation-delay: .15s }
+.loading-dots span:nth-child(3) { animation-delay: .3s }
+@keyframes dot-bounce { 0%,80%,100% { transform: scale(0.6); opacity:.5 } 40% { transform: scale(1); opacity:1 } }
+@keyframes pulse-flower { 0%,100% { opacity:.6; transform: scale(.9) } 50% { opacity:1; transform: scale(1.05) } }
 
-
-
-
-
-
-
-@media(max-width:1100px){
-  footer{background-image:url(../aset/gambar/tegak.png);padding:52px 10% 112px}
-  footer::before{background:linear-gradient(90deg,transparent,#fff5e2ee 13%,#fff5e2ee 87%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 calc(100% - 80px),transparent)}
+/* =====================================================
+   SCROLL PROGRESS BAR
+   ===================================================== */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, #c9a86b, #711e2b);
+  z-index: 1000; transition: width .1s linear;
+  box-shadow: 0 0 6px #c9a86b88;
 }
 
-/* Pentas wayang. Ketiga ornamen berasal dari satu lembar transparan. */
-.pentas{position:absolute;inset:0;pointer-events:none}
-.tokoh,.kayon{position:absolute;background:url(../aset/gambar/wayang.png) no-repeat;background-size:auto 100%;filter:drop-shadow(0 5px 5px #41150555)}
-.tokoh{height:min(52%,48vw);aspect-ratio:0.4725;bottom:-3%;transform-origin:50% 89%}
-.putra{left:10%;background-position:left;--arah:-1}
-.putri{right:10%;background-position:right;--arah:1}
-.tirai,.kayon{display:none}
-@media(max-aspect-ratio:11/10){
-  .tokoh{height:min(36%,61vw);bottom:-1%}
-  .putra{left:1%}
-  .putri{right:1%}
+/* =====================================================
+   BACK TO TOP
+   ===================================================== */
+#back-to-top {
+  position: fixed; bottom: 72px; right: 16px; z-index: 100;
+  width: 46px; height: 46px; padding: 0;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .3s, transform .3s;
 }
-@media(prefers-reduced-motion:no-preference){
-  .tirai,.kayon{display:block;z-index:3;animation-fill-mode:both;animation-timing-function:cubic-bezier(.65,0,.24,1)}
-  .tirai{position:absolute;inset:0 50% 0 0;background:linear-gradient(90deg,#26000aaa,transparent 35%,#37000a55 80%,#21000688),url(../aset/gambar/kawung.svg),#731b2b;border-right:5px double #d9ad62;animation-name:sibak;animation-delay:.78s;animation-duration:1.25s}
-  .kanan{inset:0 0 0 50%;scale:-1 1}
-  .kayon{height:min(56%,94vw);aspect-ratio:.555;left:50%;top:50%;translate:-50% -50%;background-position:center;animation-name:angkat;animation-duration:1.6s}
-  .tokoh{animation:masuk 1.55s 1.45s cubic-bezier(.18,.78,.22,1) backwards}
-  .cover>*{animation-delay:1.55s}
-  .cover h1{animation-delay:1.76s}
-  .cover .date,#tamu{animation-delay:1.96s}
-  .cover .button{animation-delay:2.1s}
-  .cover:focus-within>*{animation:none}
-  header:focus-within .tirai,header:focus-within .kayon{visibility:hidden}
-  .membuka .cover{transition:opacity .45s;opacity:0}
-  .membuka .tokoh{animation:menepi .85s ease-in both}
-  .membuka .scene{animation:mendekat 1.45s ease-in-out both}
+#back-to-top:not([hidden]) { opacity: 1; transform: translateY(0) }
+#back-to-top[hidden] { display: flex !important; opacity: 0; visibility: hidden; pointer-events: none }
+
+/* =====================================================
+   ACARA SECTION
+   ===================================================== */
+#acara { background: #591722; color: #fff2d7; border-block: 5px double #c9a86b }
+#acara .flower { color: #edcb8f }
+.times { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin: 46px auto; padding: 30px 0; border-block: 1px solid #d3b47588; font-size: 16px }
+#maps { background: #ffe9bf; color: #551320; margin-top: 30px }
+
+/* Google Calendar Button */
+.button-gold { background: #c9a86b; color: #3a0e14; margin-top: 16px }
+.button-gold:hover { background: #b5934f; color: #3a0e14 }
+
+/* WhatsApp Button */
+.button-wa { background: #25d366; color: #fff; margin-top: 12px }
+.button-wa:hover { background: #1aab54 }
+
+/* =====================================================
+   COUNTDOWN
+   ===================================================== */
+#hitung { margin: 36px auto 0; font-variant-numeric: tabular-nums }
+.countdown-label { font: 600 12px Arial,sans-serif; letter-spacing: .25em; text-transform: uppercase; color: #edcb8f; margin-bottom: 18px }
+.countdown-boxes { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap }
+.countdown-box {
+  display: flex; flex-direction: column; align-items: center;
+  background: rgba(255,255,255,.08); border: 1px solid #d3b47555;
+  border-radius: 10px; padding: 14px 18px; min-width: 72px;
+  backdrop-filter: blur(4px);
 }
-@keyframes sibak{to{transform:translateX(-102%);visibility:hidden}}
-@keyframes angkat{0%{transform:scale(.86)}48%{transform:scale(1)}100%{transform:translateY(-148%) rotate(8deg);visibility:hidden}}
-@keyframes masuk{0%{transform:translateX(calc(var(--arah)*180%)) rotate(calc(var(--arah)*26deg))}70%{transform:rotate(calc(var(--arah)*-6deg))}100%{transform:rotate(0)}}
-@keyframes menepi{to{transform:translateX(calc(var(--arah)*190%)) rotate(calc(var(--arah)*25deg))}}
-@keyframes mendekat{to{transform:scale(2.25)}}
-@media(prefers-reduced-motion:no-preference){
-  header:not(.siap) .pentas>*,header:not(.siap) .scene,header:not(.siap) .cover>*{animation-play-state:paused}
-  .tirai,.kayon{pointer-events:auto}
-  .membuka .kayon,.membuka .tirai{visibility:hidden}
+.countdown-num { font: 600 2.2rem Georgia,serif; color: #fff2d7; line-height: 1 }
+.countdown-unit { font: 600 10px Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #edcb8f; margin-top: 6px }
+.countdown-selesai { font-size: 18px; color: #fff2d7; margin: 0 auto; line-height: 1.6 }
+@media(max-width:480px) {
+  .countdown-box { padding: 10px 12px; min-width: 58px }
+  .countdown-num { font-size: 1.7rem }
 }
-@media(max-width:520px){
-  .tokoh{bottom:3%}
+
+/* =====================================================
+   SUSUNAN ACARA
+   ===================================================== */
+.susunan-acara { margin: 44px auto 0; max-width: 480px; width: 100% }
+.susunan-acara h3 { color: #edcb8f; margin-bottom: 20px; font-size: clamp(22px,2.5vw,32px) }
+.acara-list { list-style: none; padding: 0; margin: 0; position: relative }
+.acara-list::before {
+  content: ""; position: absolute; left: 70px; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, #d3b47588 10%, #d3b47588 90%, transparent);
 }
-/* Jaga posisi tombol ketika kembali dari bagian mempelai. */
-.pernah-dibuka .cover>*,
+.acara-item {
+  display: flex; align-items: flex-start; gap: 18px;
+  padding: 12px 0; text-align: left; position: relative;
+}
+.acara-item::before {
+  content: ""; position: absolute; left: 64px; top: 50%; translate: 0 -50%;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: #c9a86b; border: 2px solid #591722;
+  box-shadow: 0 0 0 3px #c9a86b44;
+}
+.acara-waktu { min-width: 54px; flex-shrink: 0; font: 600 14px Arial,sans-serif; color: #edcb8f; padding-top: 1px }
+.acara-ket { flex: 1; min-width: 0; font-size: 15px; padding-left: 32px; color: #fff2d7; line-height: 1.5 }
+
+/* =====================================================
+   LOVE STORY SECTION
+   ===================================================== */
+#love-story { background: radial-gradient(ellipse,#fdf6e8,#f0d9a8); min-height: 90svh; padding: 80px 20px }
+.subtitle-section { font-size: 15px; color: #8b4a1f; letter-spacing: .08em; margin-bottom: 48px; margin-top: -12px }
+.timeline { position: relative; max-width: 760px; margin: 0 auto; padding: 20px 0 }
+.timeline::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(to bottom, transparent, #c9a86b 8%, #c9a86b 92%, transparent);
+  transform: translateX(-50%);
+}
+.timeline-item {
+  display: flex; width: 100%; margin-bottom: 48px; position: relative;
+  align-items: flex-start;
+}
+.timeline-item.left { flex-direction: row-reverse }
+.timeline-item.right { flex-direction: row }
+.timeline-dot {
+  position: absolute; left: 50%; top: 22px; translate: -50% 0;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #c9a86b; border: 3px solid #fff5e2;
+  box-shadow: 0 0 0 4px #c9a86b55; z-index: 1;
+  flex-shrink: 0;
+}
+.timeline-content {
+  width: calc(50% - 36px); background: #fff9f0;
+  border: 1px solid #d9b87a44; border-radius: 12px;
+  padding: 20px 22px; text-align: left; box-shadow: 0 4px 18px #b8835825;
+  transition: transform .3s, box-shadow .3s;
+}
+.timeline-content:hover { transform: translateY(-3px); box-shadow: 0 8px 28px #b8835840 }
+.timeline-item.left .timeline-content { margin-right: auto; text-align: right }
+.timeline-item.right .timeline-content { margin-left: auto }
+.timeline-year {
+  display: inline-block; font: 700 11px Arial,sans-serif; letter-spacing: .2em;
+  text-transform: uppercase; color: #fff; background: #711e2b;
+  border-radius: 20px; padding: 3px 12px; margin-bottom: 10px;
+}
+.timeline-content h3 { font-size: clamp(20px,2.2vw,26px); color: #61202a; margin: 0 0 8px }
+.timeline-content p { font-size: 15px; color: #5a3010; margin: 0; line-height: 1.65 }
+@media(max-width:620px) {
+  .timeline::before { left: 20px }
+  .timeline-item, .timeline-item.left, .timeline-item.right { flex-direction: column; padding-left: 48px }
+  .timeline-dot { left: 20px }
+  .timeline-content { width: 100%; text-align: left !important }
+  .timeline-item.left .timeline-content { margin-right: 0 }
+}
+
+/* =====================================================
+   FILOSOFI SECTION
+   ===================================================== */
+#filosofi { background: #3d0e18; color: #fff2d7; padding: 80px 20px; border-block: 5px double #c9a86b }
+#filosofi .flower { color: #edcb8f }
+#filosofi h2 { color: #fff2d7 }
+#filosofi .subtitle-section { color: #edcb8f88 }
+#filosofi > .show { width: 100% }
+.filosofi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); gap: 24px; max-width: 960px; margin: 0 auto 40px; text-align: left }
+.filosofi-card {
+  min-width: 0;
+  background: rgba(255,255,255,.06); border: 1px solid #c9a86b44;
+  border-radius: 14px; padding: 26px 24px;
+  transition: transform .3s, box-shadow .3s;
+}
+.filosofi-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px #00000040 }
+.filosofi-ornamen { color: #c9a86b; opacity: .7; margin-bottom: 14px }
+.filosofi-jawa { font-size: 16px; color: #fff2d7; font-style: italic; line-height: 1.7; margin: 0 0 10px }
+.filosofi-arti { font-size: 14px; color: #edcb8f; font-weight: 600; margin: 0 0 8px }
+.filosofi-makna { font-size: 13px; color: #edcb8faa; margin: 0; line-height: 1.6 }
+
+/* =====================================================
+   KUTIPAN JAWA
+   ===================================================== */
+.kutipan-jawa {
+  max-width: 720px; margin: 8px auto 0; padding: 26px 30px;
+  border: 1px solid #c9a86b55; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  text-align: center;
+}
+.kutipan-jawa:empty { display: none }
+.kutipan-ornamen { display: block; width: 60px; height: 30px; color: #c9a86b; opacity: .8; margin: 0 auto 14px }
+.kutipan-jawa-teks { font-size: clamp(18px,2.2vw,22px); color: #fff2d7; line-height: 1.65; margin: 0 auto 12px; max-width: 600px }
+.kutipan-jawa-arti { font-size: 15px; color: #edcb8f; font-weight: 600; margin: 0 auto 8px; line-height: 1.6 }
+.kutipan-jawa-makna { font-size: 13px; color: #edcb8faa; margin: 0 auto; line-height: 1.6 }
+@media(max-width:480px) {
+  .kutipan-jawa { padding: 22px 18px }
+}
+
+/* =====================================================
+   DOA JAWA
+   ===================================================== */
+.doa-jawa { max-width: 640px; margin: 0 auto 36px }
+.doa-jawa-item { margin-bottom: 28px; padding: 22px 26px; background: #fff9f0; border-radius: 12px; border-left: 4px solid #c9a86b; text-align: left }
+.doa-jawa-text { font-size: 16px; font-style: italic; color: #61202a; margin: 0 0 10px; line-height: 1.7 }
+.doa-jawa-arti { font-size: 14px; color: #8b4a1f; margin: 0; line-height: 1.6 }
+
+/* =====================================================
+   ORANG TUA
+   ===================================================== */
+.orang-tua { font-size: 13px; color: #8b4a1f; margin: 6px auto 0; letter-spacing: .01em; max-width: 220px; line-height: 1.5 }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer { background: url(../aset/gambar/taman.png) center bottom/100% 100% no-repeat; padding: 46px 20px 112px }
+footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 48% 76% at 50% 48%,#fff5e2fa 18%,#fff5e2ec 55%,transparent 85%); pointer-events: none }
+footer p { margin: 0 auto; text-shadow: 0 0 4px #fff5e2, 0 0 8px #fff5e2 }
+footer h2 { margin: 12px auto }
+
+/* =====================================================
+   SHOW / SCROLL REVEAL
+   ===================================================== */
+.show { transition: opacity 1s, transform 1s }
+.wait { opacity: 0; transform: translateY(45px) }
+.timeline-item.wait.left { transform: translateX(-40px); opacity: 0 }
+.timeline-item.wait.right { transform: translateX(40px); opacity: 0 }
+@media(max-width:620px) {
+  .timeline-item.wait.left,
+  .timeline-item.wait.right { transform: translateY(30px); opacity: 0 }
+}
+
+/* =====================================================
+   COVER ANIMATIONS
+   ===================================================== */
+.cover > * { animation: enter 1s .25s both }
+.cover h1 { animation-delay: .45s }
+.cover .date { animation-delay: .65s }
+.cover .button { animation: enter 1s .8s backwards }
+@keyframes arrive { from { transform: scale(1.85) } }
+@keyframes enter { from { opacity: 0; transform: translateY(20px) } }
+@keyframes fall { to { transform: translate(55px,115vh) rotate(540deg) rotateY(300deg) } }
+
+/* =====================================================
+   BLOCKQUOTE & SECTION EXTRAS
+   ===================================================== */
+blockquote { max-width: 480px; margin: 0 auto 44px }
+blockquote p { margin: 10px auto }
+cite { font-size: 16px }
+blockquote [lang="ar"] { display: block; font-family: "Traditional Arabic","Times New Roman",serif; font-size: clamp(24px,4vw,30px); line-height: 1.8; letter-spacing: normal }
+.doa { padding: 0 0 4px }
+.doa p { margin: 16px auto }
+
+/* =====================================================
+   MUSIK BUTTON
+   ===================================================== */
+#suara { position: fixed; bottom: 16px; right: 16px; z-index: 200; width: 46px; padding: 0; cursor: pointer; border: 1px solid #edcb8f }
+#suara:focus-visible { outline: 3px solid #b58230; outline-offset: 4px }
+#suara.aktif { animation: denyut-musik 2.2s ease-out infinite }
+@keyframes denyut-musik {
+  0% { box-shadow: 0 0 0 0 #edcb8f88, 0 5px 14px #69310e29 }
+  70%, 100% { box-shadow: 0 0 0 10px #edcb8f00, 0 5px 14px #69310e29 }
+}
+#pesan:not(:empty) { position: fixed; bottom: 18px; right: 68px; max-width: 65vw; background: #fff5e2; padding: 8px; font-size: 16px; z-index: 200 }
+
+/* =====================================================
+   RESPONSIVE PORTRAIT / SHORT
+   ===================================================== */
+@media(max-aspect-ratio: 11/10),(max-height:619px) {
+  .scene { background-image: url(../aset/gambar/tegak.png) }
+  .cover { height: 74%; gap: 24px }
+  h1 { font-size: min(17vw,11svh) }
+  .flower { height: 50px; width: 92px }
+  .times { gap: 22px; font-size: 14px }
+  .date { gap: 10px; font-size: clamp(14px,4vw,22px) }
+}
+@media(max-height:619px) and (orientation:landscape) {
+  .scene { background-image: url(../aset/gambar/taman.png) }
+  .cover { height: 51%; gap: 8px }
+  .flower { height: 30px }
+  h1 { font-size: 68px }
+}
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto }
+  * { animation: none !important; transition: none !important }
+  .scene { transform: none !important }
+}
+
+/* =====================================================
+   FOOTER RESPONSIVE
+   ===================================================== */
+@media(max-width:1100px) {
+  footer { background-image: url(../aset/gambar/tegak.png); padding: 52px 10% 112px }
+  footer::before { background: linear-gradient(90deg,transparent,#fff5e2ee 13%,#fff5e2ee 87%,transparent); mask-image: linear-gradient(transparent,#000 7%,#000 calc(100% - 80px),transparent) }
+}
+
+/* =====================================================
+   WAYANG / PENTAS
+   ===================================================== */
+.pentas { position: absolute; inset: 0; pointer-events: none }
+.tokoh, .kayon { position: absolute; background: url(../aset/gambar/wayang.png) no-repeat; background-size: auto 100%; filter: drop-shadow(0 5px 5px #41150555) }
+.tokoh { height: min(52%,48vw); aspect-ratio: 0.4725; bottom: -3%; transform-origin: 50% 89% }
+.putra { left: 10%; background-position: left; --arah: -1 }
+.putri { right: 10%; background-position: right; --arah: 1 }
+.tirai, .kayon { display: none }
+@media(max-aspect-ratio:11/10) {
+  .tokoh { height: min(36%,61vw); bottom: -1% }
+  .putra { left: 1% }
+  .putri { right: 1% }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .tirai, .kayon { display: block; z-index: 3; animation-fill-mode: both; animation-timing-function: cubic-bezier(.65,0,.24,1) }
+  .tirai { position: absolute; inset: 0 50% 0 0; background: linear-gradient(90deg,#26000aaa,transparent 35%,#37000a55 80%,#21000688), url(../aset/gambar/kawung.svg), #731b2b; border-right: 5px double #d9ad62; animation-name: sibak; animation-delay: .78s; animation-duration: 1.25s }
+  .kanan { inset: 0 0 0 50%; scale: -1 1 }
+  .kayon { height: min(56%,94vw); aspect-ratio: .555; left: 50%; top: 50%; translate: -50% -50%; background-position: center; animation-name: angkat; animation-duration: 1.6s }
+  .tokoh { animation: masuk 1.55s 1.45s cubic-bezier(.18,.78,.22,1) backwards }
+  .cover > * { animation-delay: 1.55s }
+  .cover h1 { animation-delay: 1.76s }
+  .cover .date, #tamu { animation-delay: 1.96s }
+  .cover .button { animation-delay: 2.1s }
+  .cover:focus-within > * { animation: none }
+  header:focus-within .tirai, header:focus-within .kayon { visibility: hidden }
+  .membuka .cover { transition: opacity .45s; opacity: 0 }
+  .membuka .tokoh { animation: menepi .85s ease-in both }
+  .membuka .scene { animation: mendekat 1.45s ease-in-out both }
+}
+@keyframes sibak { to { transform: translateX(-102%); visibility: hidden } }
+@keyframes angkat { 0% { transform: scale(.86) } 48% { transform: scale(1) } 100% { transform: translateY(-148%) rotate(8deg); visibility: hidden } }
+@keyframes masuk { 0% { transform: translateX(calc(var(--arah)*180%)) rotate(calc(var(--arah)*26deg)) } 70% { transform: rotate(calc(var(--arah)*-6deg)) } 100% { transform: rotate(0) } }
+@keyframes menepi { to { transform: translateX(calc(var(--arah)*190%)) rotate(calc(var(--arah)*25deg)) } }
+@keyframes mendekat { to { transform: scale(2.25) } }
+@media(prefers-reduced-motion:no-preference) {
+  header:not(.siap) .pentas > *, header:not(.siap) .scene, header:not(.siap) .cover > * { animation-play-state: paused }
+  .tirai, .kayon { pointer-events: auto }
+  .membuka .kayon, .membuka .tirai { visibility: hidden }
+}
+@media(max-width:520px) { .tokoh { bottom: 3% } }
+.pernah-dibuka .cover > *,
 .pernah-dibuka:not(.membuka) .scene,
-.pernah-dibuka:not(.membuka) .tokoh{animation:none}
-.pasangan{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:38px auto 0;max-width:900px}
-.pasangan figure{margin:0}
-.pasangan img{display:block;width:clamp(164px,16vw,225px);aspect-ratio:4/5;object-fit:cover;object-position:center 25%;margin:0 auto 21px;border-radius:50%;border:3px solid #fff5e2;outline:1px solid #a0702f;box-shadow:0 0 0 5px #fff5e2,0 0 0 6px #b58748}
-.pasangan figcaption{font-size:clamp(26px,3vw,38px)}
-@media(max-width:760px){
-  .pasangan{grid-template-columns:1fr}
-  .pasangan i{margin:16px 0 22px}
-}
-blockquote [lang="ar"]{display:block;font-family:"Traditional Arabic","Times New Roman",serif;font-size:clamp(24px,4vw,30px);line-height:1.8;letter-spacing:normal}
+.pernah-dibuka:not(.membuka) .tokoh { animation: none }
 
-/* Bingkai bunga dan melati pada bagian mempelai */
-#mempelai{position:relative;isolation:isolate;overflow:hidden}
-#mempelai::before,#mempelai::after{
-  content:"";position:absolute;inset:0 auto 0 0;z-index:-1;pointer-events:none;
-  width:clamp(90px,calc(50% - 350px),31%);
-  background:url(../aset/gambar/sulur.png) left center/100% 100% no-repeat;
-}
-#mempelai::after{left:auto;right:0;transform:scaleX(-1)}
-@media(max-width:1050px){
-  #mempelai::before,#mempelai::after{width:21%;mask-image:linear-gradient(to right,#000 10%,transparent 93%)}
-}
-@media(max-width:760px){
-  #mempelai{padding-inline:9%}
-  #mempelai::before,#mempelai::after{
-    width:28%;background-size:auto 100%;opacity:.85;mask-composite:add;
-    mask-image:linear-gradient(to right,#000,transparent 38%),linear-gradient(to bottom,#000,transparent 8%,transparent 92%,#000),linear-gradient(to right,#000 30%,transparent);mask-composite:add,intersect;
-  }
+/* =====================================================
+   PASANGAN
+   ===================================================== */
+.pasangan { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 38px auto 0; max-width: 900px }
+.pasangan figure { margin: 0 }
+.pasangan img { display: block; width: clamp(164px,16vw,225px); aspect-ratio: 4/5; object-fit: cover; object-position: center 25%; margin: 0 auto 21px; border-radius: 50%; border: 3px solid #fff5e2; outline: 1px solid #a0702f; box-shadow: 0 0 0 5px #fff5e2, 0 0 0 6px #b58748 }
+.pasangan figcaption { font-size: clamp(26px,3vw,38px) }
+@media(max-width:760px) {
+  .pasangan { grid-template-columns: 1fr }
+  .pasangan i { margin: 16px 0 22px }
 }
 
-
-
+/* =====================================================
+   BINGKAI SULUR
+   ===================================================== */
+#mempelai { position: relative; isolation: isolate; overflow: hidden }
+#mempelai::before, #mempelai::after { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; pointer-events: none; width: clamp(90px,calc(50% - 350px),31%); background: url(../aset/gambar/sulur.png) left center/100% 100% no-repeat }
+#mempelai::after { left: auto; right: 0; transform: scaleX(-1) }
+@media(max-width:1050px) {
+  #mempelai::before, #mempelai::after { width: 21%; mask-image: linear-gradient(to right,#000 10%,transparent 93%) }
+}
+@media(max-width:760px) {
+  #mempelai { padding-inline: 9% }
+  #mempelai::before, #mempelai::after { width: 28%; background-size: auto 100%; opacity: .85; mask-composite: add; mask-image: linear-gradient(to right,#000,transparent 38%), linear-gradient(to bottom,#000,transparent 8%,transparent 92%,#000), linear-gradient(to right,#000 30%,transparent); mask-composite: add, intersect }
+}
