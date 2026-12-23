@@ -16,7 +16,12 @@ const acara = {
   tautanPeta: "",
   // Opsional: URL publik undangan untuk tombol bagikan.
   // Kosongkan agar memakai URL halaman ini secara otomatis.
-  tautanUndangan: ""
+  tautanUndangan: "",
+  // Tanda kasih. Ganti nomor dan pemilik. Hapus contoh: true setelah nomor bank diverifikasi.
+  rekening: [
+    { bank: "Bank BCA", nomor: "7455172197", contoh: true, pemilik: "Sekar Ayu Larasati" },
+    { bank: "DANA", nomor: "085739087602", pemilik: "Arga Dwi Pratama" }
+  ]
 };
 
 const namaDepan = nama => String(nama || "").trim().split(/\s+/)[0] || "";
@@ -587,3 +592,37 @@ if (panggung && tombolBuka) {
     cadangan = setTimeout(lanjut, 1650);
   });
 }
+
+
+// Tanda kasih
+const metodeKasih = document.querySelectorAll(".pilih-kasih button");
+const angkaKasih = document.getElementById("nomor-kasih");
+const salinKasih = document.getElementById("salin-kasih");
+const statusKasih = document.getElementById("status-kasih");
+function tampilKasih(index) {
+  const {bank, nomor, pemilik} = acara.rekening[index];
+  metodeKasih.forEach((btn,i) => btn.setAttribute("aria-pressed", String(i === index)));
+  document.getElementById("lembaga").textContent = bank;
+  angkaKasih.textContent = nomor;
+  document.getElementById("pemilik-kasih").textContent = "Atas nama " + pemilik;
+  document.getElementById("contoh-kasih").hidden = !acara.rekening[index].contoh && /^\d+$/.test(nomor);
+  salinKasih.textContent = index === 0 ? "Salin nomor rekening" : "Salin nomor DANA";
+  statusKasih.textContent = "";
+}
+metodeKasih.forEach((btn,i) => btn.addEventListener("click", () => tampilKasih(i)));
+tampilKasih(0);
+salinKasih.addEventListener("click", async () => {
+  const nomor = angkaKasih.textContent;
+  try {
+    await navigator.clipboard.writeText(nomor);
+    if (angkaKasih.textContent === nomor) statusKasih.textContent = "Nomor tersalin.";
+  } catch {
+    if (angkaKasih.textContent !== nomor) return;
+    const rentang = document.createRange();
+    rentang.selectNodeContents(angkaKasih);
+    const pilihan = window.getSelection();
+    pilihan.removeAllRanges();
+    pilihan.addRange(rentang);
+    statusKasih.textContent = "Silakan salin nomor yang dipilih.";
+  }
+});

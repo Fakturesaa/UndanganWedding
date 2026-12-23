@@ -207,6 +207,31 @@
           </a>
         </div>
       </section>
+      <section id="tanda-kasih" aria-labelledby="judul-kasih">
+        <div class="show">
+          <svg width="60" height="48" viewBox="0 0 60 48" fill="none" stroke="#a0702f" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="7" width="52" height="35" rx="3"/>
+            <path d="M5 9l20 15m10 0L55 9M5 40l17-15m16 0 17 15"/>
+            <path fill="#711e2b" d="M30 32C13 22 26 15 30 21c4-6 17 1 0 11Z"/>
+          </svg>
+          <h2 id="judul-kasih">Tanda Kasih</h2>
+          <p>Kehadiran dan doa restu Anda adalah hadiah terindah bagi kami. Jika berkenan, Anda dapat mengirimkan tanda kasih melalui transfer bank atau dompet digital.</p>
+          <div id="rekening">
+            <div class="pilih-kasih" role="group" aria-label="Pilih cara mengirim tanda kasih">
+              <button type="button" aria-pressed="true">Bank</button>
+              <button type="button" aria-pressed="false">Dompet digital</button>
+            </div>
+            <div aria-live="polite">
+              <h3 id="lembaga"></h3>
+              <strong id="nomor-kasih"></strong>
+              <p id="pemilik-kasih"></p>
+              <small id="contoh-kasih">Data contoh. Jangan melakukan transfer.</small>
+            </div>
+            <button type="button" class="button" id="salin-kasih"></button>
+            <p role="status" id="status-kasih"></p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -257,3 +282,5 @@
     <span role="status" id="pesan"></span>
   </body>
 </html>
+
+
